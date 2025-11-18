@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>اپ ساده من</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f0f0f0; direction: rtl; }
+    input, button { margin: 10px 0; padding: 10px; width: 100%; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <h2>ثبت اطلاعات کاربر</h2>
+  <input type="text" id="name" placeholder="نام">
+  <input type="email" id="email" placeholder="ایمیل">
+  <input type="tel" id="phone" placeholder="شماره تلفن">
+  <button onclick="saveData()">ذخیره اطلاعات</button>
+
+  <script>
+    function saveData() {
+      const userData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value
+      };
+      localStorage.setItem('userInfo', JSON.stringify(userData));
+      alert('اطلاعات ذخیره شد!');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('Service Worker ثبت شد'))
+        .catch(err => console.error('خطا در ثبت Service Worker:', err));
+    }
+  </script>
+</body>
+</html>
